@@ -10,4 +10,8 @@ if (!SUPABASE_URL || !SUPABASE_ANON_KEY || SUPABASE_URL.includes("YOUR-PROJECT")
   );
 }
 
-export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+// Tables live in the `accurova_bni` schema of the shared thebooleanjulian
+// Supabase project (see supabase-schema.sql), not in `public`.
+export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+  db: { schema: "accurova_bni" },
+});
