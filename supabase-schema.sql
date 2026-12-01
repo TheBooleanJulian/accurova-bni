@@ -1,5 +1,11 @@
 -- Accurova BNI gallery hub schema.
--- Run this in the Supabase project's SQL editor (Database -> SQL Editor -> New query).
+--
+-- Lives in its own `accurova_bni` schema inside the shared `thebooleanjulian`
+-- Supabase project (one project, one schema per app). Run this in that
+-- project's SQL editor (Database -> SQL Editor -> New query), then add
+-- `accurova_bni` to Project Settings -> Data API -> Exposed schemas so
+-- supabase-js in the browser can reach it. assets/supabase-client.js sets
+-- `db.schema` to match.
 --
 -- Photos are NOT stored here or in Supabase Storage. Each gallery just
 -- points at the Google Drive folder its deliverables already live in.
@@ -7,8 +13,12 @@
 -- Drive-reading, image-caching layer — assets/luxsync.js calls its public
 -- API to list/render a gallery's photos. This table only holds the
 -- metadata LuxSync has no concept of.
+--
+-- Safe to re-run.
 
-create table if not exists galleries (
+create schema if not exists accurova_bni;
+
+create table if not exists accurova_bni.galleries (
   id text primary key,
   name text not null,
   gallery_date date not null,
@@ -37,24 +47,26 @@ create table if not exists galleries (
   created_at timestamptz not null default now()
 );
 
+-- Data API roles need explicit grants on a non-public schema. Row-level
+-- security below is what actually limits what each role can do.
+grant usage on schema accurova_bni to anon, authenticated, service_role;
+grant all on all tables in schema accurova_bni to anon, authenticated, service_role;
+alter default privileges in schema accurova_bni grant all on tables to anon, authenticated, service_role;
+
 -- Public archive: anyone can read. Writes only from a signed-in Supabase
 -- Auth user whose email matches ADMIN_EMAIL below (admin.html) — never from
--- the anon key alone.
-alter table galleries enable row level security;
+-- the anon key alone. Auth users are shared by every app in the project,
+-- so this email check is what keeps other apps' accounts out.
+alter table accurova_bni.galleries enable row level security;
 
-create policy "public read galleries" on galleries for select using (true);
+drop policy if exists "public read galleries" on accurova_bni.galleries;
+create policy "public read galleries" on accurova_bni.galleries for select using (true);
 
 -- Replace ADMIN_EMAIL with the email of the account(s) that should be able
 -- to use admin.html. Create that user in Supabase Auth -> Users -> Add user
--- (do NOT enable public sign-ups). To allow more than one admin, change
--- this to: auth.jwt() ->> 'email' = ANY(array['a@x.com', 'b@x.com'])
-create policy "admin write galleries" on galleries for all
+-- (keep public sign-ups disabled for the whole project). To allow more than
+-- one admin, change this to: auth.jwt() ->> 'email' = ANY(array['a@x.com', 'b@x.com'])
+drop policy if exists "admin write galleries" on accurova_bni.galleries;
+create policy "admin write galleries" on accurova_bni.galleries for all
   using (auth.jwt() ->> 'email' = 'ADMIN_EMAIL')
   with check (auth.jwt() ->> 'email' = 'ADMIN_EMAIL');
-
--- Migration: image_count_cache/image_count_updated_at were added after the
--- initial release. Re-run this (Database -> SQL Editor) if admin.html fails
--- with "column galleries.image_count_cache does not exist" — safe to run
--- even if the columns are already there.
-alter table galleries add column if not exists image_count_cache int;
-alter table galleries add column if not exists image_count_updated_at timestamptz;
