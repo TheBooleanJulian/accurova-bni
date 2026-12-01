@@ -35,17 +35,19 @@ system — a deliberate per-project deviation.
 
 ## Setup
 
-1. **Create a Supabase project** (dedicated to this app — kept separate from
-   xymiku-site's project so BNI data and admin users don't mix with
-   XYMIKU39's).
+1. **Use the shared `thebooleanjulian` Supabase project.** Each app gets its
+   own schema there; this one is `accurova_bni`. Auth users are shared
+   across the project, so the admin policy's email check is what keeps
+   other apps' accounts from writing here.
 2. In the Supabase SQL editor, run `supabase-schema.sql`. Before running,
    replace `ADMIN_EMAIL` in the last policy with the email of the account
-   that should be able to use `admin.html`.
-3. In Supabase Auth → Users, add that user manually (do **not** enable
-   public sign-ups).
+   that should be able to use `admin.html`. Then add `accurova_bni` to
+   Project Settings → Data API → **Exposed schemas**.
+3. In Supabase Auth → Users, add that user manually if it doesn't exist
+   yet (public sign-ups must stay disabled for the whole project).
 4. Copy `config.example.js` to `config.js` and fill in:
    - `SUPABASE_URL` / `SUPABASE_ANON_KEY` — from Supabase project settings →
-     API. The anon key is safe to ship to the browser; RLS policies in
+     API (the shared project's values). The anon key is safe to ship to the browser; RLS policies in
      `supabase-schema.sql` are what actually gate writes.
    - `LUXSYNC_URL` — defaults to the shared `luxsync-v3` instance; only
      change this if galleries should be served from a different LuxSync
