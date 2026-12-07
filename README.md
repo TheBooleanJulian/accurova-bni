@@ -1,8 +1,10 @@
+<p align="center"><img src=".github/assets/hero.png" alt="Accurova BNI: Accurova BNI gallery hub — search + admin dashboard, LuxSync-backed" width="100%"></p>
+
 # Accurova BNI — Gallery Hub
 
 A single page listing every BNI event gallery (LuxSync-backed Google Drive
 folders) with a search bar, plus an admin dashboard to add/edit/remove
-galleries. Same function as [xymiku-site](../xymiku-site)'s gallery
+galleries. Same function as [xymiku-site](https://github.com/TheBooleanJulian/xymiku-site)'s gallery
 archive + admin dashboard (`app/gallery`, `app/admin`), built as a
 dependency-free static site instead of a Next.js app. Locally there's no
 npm install or build step; the only build step that exists
@@ -132,3 +134,12 @@ deploy a broken site.
 No runtime frameworks. `package.json` exists only to give Zeabur a `build`
 script to run (`scripts/write-config.js`, stdlib Node, no dependencies) —
 it's not installing or bundling anything.
+
+<!-- tbj:license:start · managed by tbj-brand — edits inside are overwritten -->
+## License
+
+This project is dual licensed.
+
+- **Community Edition** — [GNU Affero General Public License v3 (AGPLv3)](LICENSE). Free to use, modify, and self-host. If you distribute a modified version or run it as a network service, you must make the corresponding source available.
+- **Commercial License** — for organisations that want to embed, modify, or distribute this software without AGPLv3's obligations. See [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md).
+<!-- tbj:license:end -->
