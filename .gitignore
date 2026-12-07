@@ -1,2 +1,10 @@
 config.js
 dist/
+
+# Local secrets: never commit. Copy the matching *.example file and fill it in.
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
