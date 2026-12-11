@@ -8,3 +8,5 @@ dist/
 .dev.vars
 .dev.vars.*
 !.dev.vars.example
+# Google Drive / Windows folder metadata, never commit
+desktop.ini
