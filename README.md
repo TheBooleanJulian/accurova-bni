@@ -35,6 +35,12 @@ system — a deliberate per-project deviation.
 - **`supabase-schema.sql`** — the `galleries` table + row-level-security
   policies (public read, admin-only write).
 
+## Screenshots
+
+Shown with demo galleries.
+
+![Gallery index with a search box and a grid of event cards](docs/screenshots/gallery-index.jpg)
+
 ## Setup
 
 1. **Use the shared `thebooleanjulian` Supabase project.** Each app gets its
